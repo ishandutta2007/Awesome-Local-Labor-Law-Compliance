@@ -1,0 +1,100 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="50%" stop-color="#1C2541"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.85"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#334155" stroke-width="0.6" stroke-opacity="0.35">
+    <line x1="0" y1="80" x2="1200" y2="80"/>
+    <line x1="0" y1="160" x2="1200" y2="160"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="200" y1="0" x2="200" y2="320"/>
+    <line x1="400" y1="0" x2="400" y2="320"/>
+    <line x1="600" y1="0" x2="600" y2="320"/>
+    <line x1="800" y1="0" x2="800" y2="320"/>
+    <line x1="1000" y1="0" x2="1000" y2="320"/>
+  </g>
+
+  <!-- Background Dynamic Flow Lines (Behind Foreground) -->
+  <g opacity="0.45">
+    <path d="M 60 270 Q 320 210 580 255 T 1140 220" stroke="url(#accentGrad)" stroke-width="2.5" fill="none" stroke-dasharray="10 8">
+      <animate attributeName="stroke-dashoffset" from="180" to="0" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 60 55 Q 380 110 700 65 T 1140 90" stroke="#38BDF8" stroke-width="1.5" fill="none" stroke-dasharray="6 10" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" from="0" to="160" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Background Animated Compliance Pills (Positioned at edges/bottom, behind text) -->
+  <g opacity="0.75">
+    <g transform="translate(860, 42)">
+      <rect width="148" height="30" rx="15" fill="url(#cardGrad)" stroke="#38BDF8" stroke-width="1"/>
+      <circle cx="18" cy="15" r="4" fill="#34D399">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="30" y="19" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">EOR &amp; Payroll</text>
+      <animateTransform attributeName="transform" type="translate" values="860,42; 860,36; 860,42" dur="4.5s" repeatCount="indefinite"/>
+    </g>
+
+    <g transform="translate(1024, 42)">
+      <rect width="136" height="30" rx="15" fill="url(#cardGrad)" stroke="#818CF8" stroke-width="1"/>
+      <circle cx="18" cy="15" r="4" fill="#38BDF8">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="30" y="19" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">Statutory Tax</text>
+      <animateTransform attributeName="transform" type="translate" values="1024,42; 1024,48; 1024,42" dur="5s" repeatCount="indefinite"/>
+    </g>
+
+    <g transform="translate(880, 248)">
+      <rect width="142" height="30" rx="15" fill="url(#cardGrad)" stroke="#34D399" stroke-width="1"/>
+      <circle cx="18" cy="15" r="4" fill="#34D399">
+        <animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <text x="30" y="19" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">Leave &amp; Time</text>
+      <animateTransform attributeName="transform" type="translate" values="880,248; 880,242; 880,248" dur="4s" repeatCount="indefinite"/>
+    </g>
+
+    <g transform="translate(1036, 248)">
+      <rect width="124" height="30" rx="15" fill="url(#cardGrad)" stroke="#38BDF8" stroke-width="1"/>
+      <circle cx="18" cy="15" r="4" fill="#818CF8">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="30" y="19" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">Contracts</text>
+      <animateTransform attributeName="transform" type="translate" values="1036,248; 1036,254; 1036,248" dur="4.8s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Foreground Title & Subtitle Backdrop (Ensures 100% readability) -->
+  <rect x="48" y="76" width="790" height="168" rx="14" fill="#0B132B" fill-opacity="0.82" stroke="url(#accentGrad)" stroke-width="1.2"/>
+
+  <!-- Foreground Title & Subtitle -->
+  <text x="76" y="136" fill="#F8FAFC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.5">
+    Awesome Local Labor Law Compliance
+  </text>
+  <text x="76" y="176" fill="#94A3B8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="500">
+    Curated SaaS Platforms &amp; Open-Source Employment Compliance Engines
+  </text>
+  <text x="76" y="212" fill="#38BDF8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">
+    Statutory Payroll  •  Social Security  •  Working Time &amp; Leave  •  Localized Contracts
+  </text>
+</svg>
